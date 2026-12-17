@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MASTER TECH with exploit.eductor — Coming Soon</title>
+  <meta name="description" content="MASTER TECH with exploit.eductor — Next-generation technology and cybersecurity. Coming soon." />
+  <meta name="theme-color" content="#020611" />
+
+  <!-- Tailwind CSS via CDN (No build step required for Cloudflare Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#020611',
+              900: '#040a1a',
+              850: '#060d20',
+            },
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 8s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'fade-up-delay-1': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards',
+            'fade-up-delay-2': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards',
+            'fade-up-delay-3': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards',
+            'fade-up-delay-4': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Dark Navy & Deep Black Radial Background */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #020611;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(34, 211, 238, 0.12), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 85% 95%, rgba(59, 130, 246, 0.10), transparent 60%),
+        radial-gradient(circle at 50% 45%, #060d20 0%, #020611 72%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Cybersecurity Grid Overlay */
+    .cyber-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+    }
+
+    /* Metallic Blue/Cyan Gradient Text */
+    .text-gradient-brand {
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 45%, #7dd3fc 80%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-gradient-coming-soon {
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 55%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.22));
+    }
+
+    /* Glass Ring around the Unmodified Logo */
+    .logo-ring {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(2, 6, 17, 0.85));
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      box-shadow:
+        0 0 0 1px rgba(59, 130, 246, 0.08) inset,
+        0 20px 60px -15px rgba(2, 6, 17, 0.9),
+        0 0 40px -10px rgba(6, 182, 212, 0.25);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease;
+    }
+    .logo-ring:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.16) inset,
+        0 25px 70px -15px rgba(2, 6, 17, 0.95),
+        0 0 55px -8px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Initial hidden state for entrance animations */
+    .reveal {
+      opacity: 0;
+    }
+
+    /* Ensure canvas fills viewport behind content */
+    #cyber-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-100">
+
+  <!-- Animated HTML5 Canvas Background (Cyber Nodes & Connections) -->
+  <canvas id="cyber-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Grid Overlay -->
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="fixed -top-40 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-cyan-500/10 blur-[120px] pointer-events-none animate-pulse-slow z-0" aria-hidden="true"></div>
+  <div class="fixed -bottom-44 -right-24 w-[32rem] h-[32rem] rounded-full bg-blue-600/10 blur-[110px] pointer-events-none animate-pulse-slow z-0" aria-hidden="true"></div>
+
+  <!-- Subtle HUD Corner Brackets (Desktop) -->
+  <div class="hidden sm:block fixed top-6 left-6 w-8 h-8 border-t border-l border-cyan-400/20 rounded-tl-md pointer-events-none z-10" aria-hidden="true"></div>
+  <div class="hidden sm:block fixed top-6 right-6 w-8 h-8 border-t border-r border-cyan-400/20 rounded-tr-md pointer-events-none z-10" aria-hidden="true"></div>
+  <div class="hidden sm:block fixed bottom-6 left-6 w-8 h-8 border-b border-l border-blue-400/20 rounded-bl-md pointer-events-none z-10" aria-hidden="true"></div>
+  <div class="hidden sm:block fixed bottom-6 right-6 w-8 h-8 border-b border-r border-blue-400/20 rounded-br-md pointer-events-none z-10" aria-hidden="true"></div>
+
+  <!-- Top Minimal Status Bar -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-8 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 text-xs font-mono tracking-widest text-slate-400/80 uppercase">
+      <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee]"></span>
+      <span>SYSTEM // INITIALIZING</span>
+    </div>
+    <div class="hidden sm:flex items-center gap-2 text-xs font-mono tracking-widest text-slate-400/70">
+      <span class="text-cyan-400/80">SEC</span>
+      <span class="h-px w-6 bg-slate-700"></span>
+      <span>2027</span>
+    </div>
+  </header>
+
+  <!-- Main Centered Hero Content -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 sm:py-16 text-center">
+
+    <!-- 1. Centered Brand Logo Container (Unmodified logo.png) -->
+    <div class="reveal animate-fade-up mb-8 sm:mb-10 animate-float">
+      <div class="logo-ring relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-3xl flex items-center justify-center p-3 backdrop-blur-xl">
+        <!--
+          Place your unmodified Exploit Eductor logo file as "logo.png"
+          in the same folder as this index.html file.
+        -->
+        <img
+          id="brand-logo"
+          src="./logo.png"
+          alt="Exploit Eductor Logo"
+          class="w-full h-full object-contain rounded-2xl select-none"
+          draggable="false"
+        />
+
+        <!-- Graceful Fallback Placeholder if logo.png is not yet placed in the folder -->
+        <div
+          id="logo-fallback"
+          class="hidden absolute inset-2 rounded-2xl border border-dashed border-cyan-400/35 bg-navy-950/75 flex-col items-center justify-center px-2 text-center"
+        >
+          <svg class="w-7 h-7 text-cyan-400/80 mb-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.418-3.03 8.166-7 9-3.97-.834-7-4.582-7-9V7l7-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.25L11.25 14l3.5-4" />
+          </svg>
+          <span class="font-mono text-[9px] leading-tight text-cyan-200/80 tracking-wide">
+            Place unmodified<br/><strong class="text-cyan-400">logo.png</strong> here
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Brand Heading & Subheading -->
+    <div class="reveal animate-fade-up-delay-1 space-y-2.5 sm:space-y-3 mb-8 sm:mb-10">
+      <h1 class="font-display font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight text-gradient-brand leading-none">
+        MASTER TECH
+      </h1>
+      <p class="font-mono text-sm sm:text-base md:text-lg tracking-[0.22em] text-cyan-300/90 uppercase">
+        with <span class="text-cyan-400 font-semibold">exploit.eductor</span>
+      </p>
+    </div>
+
+    <!-- Subtle Divider Line -->
+    <div class="reveal animate-fade-up-delay-2 flex items-center justify-center gap-3 w-full max-w-xs mb-8 sm:mb-10" aria-hidden="true">
+      <span class="h-px flex-1 bg-gradient-to-r from-transparent to-cyan-400/40"></span>
+      <span class="w-1.5 h-1.5 rotate-45 border border-cyan-400/70 bg-cyan-400/20"></span>
+      <span class="h-px flex-1 bg-gradient-to-l from-transparent to-cyan-400/40"></span>
+    </div>
+
+    <!-- 3. Large Elegant COMING SOON Display Text -->
+    <div class="reveal animate-fade-up-delay-2 mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 mb-5 backdrop-blur-md">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+        </span>
+        <span class="font-mono text-[11px] sm:text-xs font-medium tracking-[0.2em] text-cyan-200 uppercase">
+          Launching Soon
+        </span>
+      </div>
+
+      <h2 class="font-display font-semibold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-[0.18em] sm:tracking-[0.22em] text-gradient-coming-soon uppercase pl-[0.18em] sm:pl-[0.22em]">
+        COMING SOON
+      </h2>
+
+      <p class="mt-4 sm:mt-5 max-w-xl mx-auto text-sm sm:text-base text-slate-400 font-light leading-relaxed px-2">
+        Engineering a next-generation platform for technology, security research, and hands-on mastery.
+      </p>
+    </div>
+
+    <!-- 4. Minimal Client-Side Email Notify Form -->
+    <div class="reveal animate-fade-up-delay-3 w-full max-w-md mx-auto">
+      <form
+        id="notify-form"
+        class="group relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 p-1.5 rounded-2xl bg-slate-900/55 border border-slate-700/60 backdrop-blur-xl shadow-2xl shadow-black/50 transition-all duration-300 focus-within:border-cyan-400/50 focus-within:shadow-[0_0_30px_-8px_rgba(34,211,238,0.28)]"
+        novalidate
+      >
+        <input
+          id="notify-email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="Enter your email for launch alerts"
+          class="flex-1 bg-transparent px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none rounded-xl"
+        />
+        <button
+          type="submit"
+          class="px-5 py-3 rounded-xl font-display font-semibold text-sm tracking-wide text-navy-950 bg-gradient-to-r from-cyan-400 to-blue-400 hover:from-cyan-300 hover:to-blue-300 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-cyan-500/20 cursor-pointer whitespace-nowrap"
+        >
+          Notify Me
+        </button>
+      </form>
+
+      <!-- Feedback Message Container (No alert() popups) -->
+      <div
+        id="notify-feedback"
+        class="mt-3 min-h-[1.25rem] text-xs font-mono tracking-wide transition-opacity duration-300 opacity-0"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-6 pb-8 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-sans">
+    <p>&copy; 2027 <span class="text-slate-400">MASTER TECH &times; exploit.eductor</span>. All rights reserved</p>
+    <p class="font-mono text-[11px] text-slate-600 tracking-wider">SECURE // STANDALONE</p>
+  </footer>
+
+  <!-- Inline Application Script (Canvas Nodes, Logo Fallback, Form Handler) -->
+  <script>
+    // 1. Logo Fallback Handler
+    // Preserves the exact unmodified ./logo.png if present; displays a clean placeholder if missing.
+    (function setupLogoFallback() {
+      const img = document.getElementById('brand-logo');
+      const fallback = document.getElementById('logo-fallback');
+
+      function showFallback() {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+      }
+
+      img.addEventListener('error', showFallback);
+
+      // Handle case where image already failed before listener attached
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+      }
+    })();
+
+    // 2. Client-Side Email Notification Form Handler
+    // Ready to connect to a backend, Formspree, or Cloudflare Worker later.
+    (function setupNotifyForm() {
+      const form = document.getElementById('notify-form');
+      const input = document.getElementById('notify-email');
+      const feedback = document.getElementById('notify-feedback');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      function showMessage(text, isError) {
+        feedback.textContent = text;
+        feedback.className = 'mt-3 min-h-[1.25rem] text-xs font-mono tracking-wide transition-opacity duration-300 opacity-100 ' +
+          (isError ? 'text-rose-400' : 'text-cyan-300');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = input.value.trim();
+
+        if (!email || !emailRegex.test(email)) {
+          showMessage('Please enter a valid email address.', true);
+          input.focus();
+          return;
+        }
+
+        // Visual confirmation (client-side only)
+        showMessage('You are on the list. Launch alerts registered locally.', false);
+        input.value = '';
+      });
+    })();
+
+    // 3. Subtle Animated Cybersecurity Network Canvas
+    (function initCyberCanvas() {
+      const canvas = document.getElementById('cyber-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let animationFrameId = null;
+
+      // Respect reduced motion preferences
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Scale particle count cleanly based on viewport area
+        const count = Math.max(24, Math.min(68, Math.floor((width * height) / 22000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          radius: Math.random() * 1.4 + 0.6,
+          hue: Math.random() > 0.45 ? '34, 211, 238' : '59, 130, 246', // Cyan or Electric Blue
+        }));
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        const maxDist = Math.min(165, Math.max(110, width * 0.14));
+
+        // Update & draw nodes
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (!prefersReducedMotion) {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            if (p.y > height + 10) p.y = -10;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue}, 0.5)`;
+          ctx.fill();
+
+          // Draw faint connecting lines between nearby nodes
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < maxDist) {
+              const alpha = (1 - dist / maxDist) * 0.14;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          animationFrameId = window.requestAnimationFrame(drawFrame);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        if (animationFrameId) {
+          window.cancelAnimationFrame(animationFrameId);
+        }
+        resizeCanvas();
+        drawFrame();
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        drawFrame();
+      });
+    })();
+  </script>
+</body>
+</html>
